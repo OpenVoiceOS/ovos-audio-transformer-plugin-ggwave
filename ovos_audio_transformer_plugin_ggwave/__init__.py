@@ -2,10 +2,10 @@ import threading
 
 import ggwave
 import numpy as np
+from ovos_bus_client.message import Message
 from ovos_config import Configuration
 from ovos_plugin_manager.templates.transformers import AudioTransformer
 from ovos_utils.log import LOG
-from ovos_utils.messagebus import Message
 
 # ggwave operates natively at 48kHz float32 (see ggwave.getDefaultParameters)
 GGWAVE_SAMPLE_RATE = 48000
