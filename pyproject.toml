@@ -26,6 +26,9 @@ classifiers = [
 ]
 dependencies = [
     "ovos-plugin-manager>=2.1.0",
+    "ovos-bus-client>=0.0.8",
+    "ovos-config>=0.0.12",
+    "ovos-utils>=0.2.1",
     "ggwave>=0.4.2,<1.0.0",
     "numpy"
 ]
