@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.2a1](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-ggwave/tree/1.1.2a1) (2026-12-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-ggwave/compare/1.1.1a1...1.1.2a1)
+
+**Merged pull requests:**
+
+- fix: import Message from ovos-bus-client and declare the packages that the plugin imports [\#55](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-ggwave/pull/55) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.1a1](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-ggwave/tree/1.1.1a1) (2026-12-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-ggwave/compare/1.1.0a3...1.1.1a1)
