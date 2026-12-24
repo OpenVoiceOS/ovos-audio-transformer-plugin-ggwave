@@ -18,6 +18,12 @@ The plugin decodes the audio that the listener passes to it.
 It opens no microphone stream and does not need PyAudio.
 The stable release 0.0.5 opens its own microphone stream with PyAudio.
 
+The stream of 0.0.5 records at 48 kHz and does not stop while the listener sleeps or records a voice command.
+With 1.x, the plugin receives no audio in those two states.
+The audio has the sample rate of the listener, by default 16 kHz.
+A 16 kHz recording cannot carry the ultrasound protocols.
+See [Audio input](listening.md#audio-input).
+
 The package has no `ovos-ggwave-listener` command.
 The stable release 0.0.5 has this command, which runs the plugin without `ovos-dinkum-listener`.
 With 1.x, a listener must load the plugin.
