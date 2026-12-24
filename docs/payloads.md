@@ -66,7 +66,15 @@ A user reports that the connection needs a Wi-Fi scan first: [issue #23](https:/
 ## Software installation
 
 `ovos-core` handles the `PIP:`, `RMPIP:` and `GHS:` commands.
-It refuses them until you set `allow_pip` in `mycroft.conf`:
+These services also handle `PIP:` and `RMPIP:`:
+
+- `ovos-dinkum-listener` 0.9.0a1 and later
+- `ovos-audio` 2.2.0a1 and later
+- `ovos-gui` 1.5.0a1 and later
+- `ovos-PHAL` 0.3.0a1 and later
+
+Each service installs or removes the package in its own Python environment.
+The services refuse the commands until you set `allow_pip` in `mycroft.conf`:
 
 ```json
 {

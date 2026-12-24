@@ -21,7 +21,7 @@ Turn the listener on with the `ovos.ggwave.enable` message.
 Turn it off with `ovos.ggwave.disable`.
 
 The skill [ovos-skill-ggwave](https://github.com/OpenVoiceOS/ovos-skill-ggwave) sends the enable message when you say "turn on ggwave".
-Its disable sentence does not send the disable message.
+Its disable sentence does not send the disable message: [issue #97](https://github.com/OpenVoiceOS/ovos-skill-ggwave/issues/97).
 The skill waits for `ggwave.enabled`, but the plugin sends `ovos.ggwave.enabled`.
 To turn the listener off, send `ovos.ggwave.disable`.
 The [timeout](#timeout) also turns it off after an enable message, unless `listen_timeout` is `0` or less.
