@@ -1,122 +1,104 @@
-# GGWave audio plugin
+# ggwave audio transformer plugin
 
-This is an OVOS audio transformer plugin for [ggwave](https://github.com/ggerganov/ggwave). It decodes audio QR codes (sound-based data messages) heard by the microphone and acts on them.
+<!-- agent-hint
+covers: what the plugin does, installation, listener configuration and one payload example
+source: ovos_audio_transformer_plugin_ggwave/__init__.py, pyproject.toml, test/end2end/test_ggwave_audio.py
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-You can test the plugin from your [browser](https://openvoiceos.github.io/ovos-audio-transformer-plugin-ggwave/), including WiFi setup.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) audio transformer plugin receives data over sound with [ggwave](https://github.com/ggerganov/ggwave).
+A phone or a computer plays a short sound.
+The plugin decodes the sound from the microphone audio of the listener and sends a message on the OVOS messagebus.
 
-The companion skill [OpenVoiceOS/ovos-skill-ggwave](https://github.com/OpenVoiceOS/ovos-skill-ggwave) lets you enable or disable this plugin by voice.
+A sound message can give the device a Wi-Fi network, an utterance or a sentence to speak.
+It can also install or remove software.
+The [web page of this repository](https://openvoiceos.github.io/ovos-audio-transformer-plugin-ggwave/) plays such messages from a browser.
 
-These skill stores support installing skills through GGWave:
-- [OVOS-skills-store](https://openvoiceos.github.io/OVOS-skills-store)
-- [OVOS-Hatchery-skills](https://ovoshatchery.github.io/OVOS-Hatchery-skills)
-
-To install skills this way, allow ovos-core to install Python packages:
-
-```javascript
-"skills": {
-    "installer": {
-      "allow_pip": true,
-      "allow_alphas": true,
-      "break_system_packages": false
-    }
-}
-```
-
-> **TIP** Allow ovos-core to install Python packages. Otherwise the install commands from this plugin fail.
+> **WARNING** The sound channel has no password and no sender check.
+> While the listener is on, any sound source that the microphone hears can send a command.
+> The `PIP:`, `RMPIP:`, `GHS:`, `BUS:` and `JSON:` commands can change the device.
+> Turn the listener on only when you need it.
 
 ## Install
 
 ```bash
-pip install ovos-audio-transformer-plugin-ggwave
+uv pip install --prerelease=allow ovos-audio-transformer-plugin-ggwave
 ```
 
-> ggwave [fails to install on Python 3.11](https://github.com/ggerganov/ggwave/issues/89). Use the wheel from [whl.smartgic.io](https://whl.smartgic.io/) instead, then the plugin install works.
+Run the command in the Python environment of the OVOS listener.
 
-## Listener plugin
+The `--prerelease=allow` option is necessary.
+The stable release 0.0.5 opens its own microphone stream and needs an `ovos-plugin-manager` older than 2.0.
+These pages describe the 1.x releases, which are prereleases.
 
-To load this plugin from dinkum-listener, enable it in `mycroft.conf`.
+PyPI has only a source distribution of the `ggwave` dependency.
+The installation compiles it, so you need a C++ compiler and the Python headers.
 
-> **WARNING** This is currently not recommended. See the [bug report in dinkum-listener](https://github.com/OpenVoiceOS/ovos-dinkum-listener/issues/98).
+## Configuration
 
-```javascript
-"listener": {
-    "audio_transformers": {
-        "ovos-audio-transformer-plugin-ggwave": {
-            "start_enabled": true,
-            "listen_timeout": 300
-        }
+Name the plugin in the `audio_transformers` section of `mycroft.conf`.
+The listener does not load the plugin without this entry.
+Then restart the listener.
+
+```json
+{
+  "audio_transformers": {
+    "ovos-audio-transformer-plugin-ggwave": {
+      "start_enabled": false,
+      "listen_timeout": 300
     }
+  }
 }
 ```
 
-`listen_timeout` (seconds, default `300`) auto-disables the listener after it
-has been enabled over the bus with `ovos.ggwave.enable`, so a stray or
-forgotten enable does not leave data-over-sound listening on forever. This is
-a security default: an enabled listener can trigger opcodes such as `BUS:`,
-`PIP:`, and `GHS:` (install a skill from a GitHub URL) for anyone in earshot.
-Set it to `0` (or a negative number) to disable this behavior and listen
-indefinitely once enabled. It has no effect on `start_enabled`: enabling the
-listener via config is an explicit operator decision to run always-on, and
-does not arm the timer.
+| Key | Default | Effect |
+| :--- | :--- | :--- |
+| `start_enabled` | `false` | With `true`, the listener is on when the plugin loads. |
+| `listen_timeout` | `300` | Seconds until the listener turns off after `ovos.ggwave.enable`. With `0` or less, there is no timer. |
+| `sample_rate` | `listener.sample_rate`, else `16000` | Sample rate in Hz of the audio that the plugin receives. |
 
-## Valid audio data
+`ovos-dinkum-listener` 0.8.2a2 and later read this section.
+Releases 0.5.0 to 0.8.2a1, the stable release 0.5.0 included, also need the plugin name in `listener.audio_transformers`.
+See [listener versions](docs/listening.md#listener-versions).
 
-This repo provides a test interface on [GitHub Pages](https://openvoiceos.github.io/ovos-audio-transformer-plugin-ggwave/). You can also test your own payloads at [ggwave-js.ggerganov.com](https://ggwave-js.ggerganov.com/).
+## Example
 
-### WiFi setup
+1. Turn the listener on. Set `start_enabled` to `true`, or send `ovos.ggwave.enable` on the messagebus.
+2. Open the [web page](https://openvoiceos.github.io/ovos-audio-transformer-plugin-ggwave/) on a device with a speaker.
+3. Type `hello world` in the "Say-to" field and press "SAY".
 
-Emit a message that sets the WiFi SSID:
+The page plays the payload `UTT:hello world`.
+The plugin then sends this message, and OpenVoiceOS answers as if you said the words:
 
-`SSID:123456`
+```text
+type: recognizer_loop:utterance
+data: {"utterances": ["hello world"]}
+```
 
-After the SSID is set, emit a message that sets the WiFi password:
+The test `test/end2end/test_ggwave_audio.py` asserts this result for that payload.
 
-`PSWD:123456`
+## Documentation
 
-If the password is empty, the plugin treats the network as open:
-
-`PSWD:`
-
-Once the password is received, the plugin sends a bus message for [ovos-PHAL-plugin-network-manager](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-network-manager) to handle.
-
-### Install a GitHub skill
-
-Install a skill from a GitHub URL:
-
-`GHS:https://github.com/OpenVoiceOS/skill-ovos-icanhazdadjokes`
-
-### Install a Python package
-
-Install any package from PyPI:
-
-`PIP:skill-wikipedia-for-humans`
-
-### Utterance
-
-Inject an utterance into the messagebus, as if the user spoke it to the microphone:
-
-`UTT:hello cruel world`
-
-### Speak
-
-Make an OVOS device speak:
-
-`SPEAK:hello world`
-
-### Bus
-
-Inject a simple message into the messagebus:
-
-`BUS:recognizer_loop:sleep`
-
-### JSON
-
-Inject a serialized message into the messagebus:
-
-`JSON:{"type": "speak", "data": {"utterance": "hello"}, "context": {}}`
+| Page | What you get there |
+| :--- | :--- |
+| [Payloads](docs/payloads.md) | Each command, its bus message and the settings it needs |
+| [Listening](docs/listening.md) | On and off, the timeout, sounds, bus messages and listener versions |
+| [Prerelease behavior](docs/prerelease-quirks.md) | Behavior that differs from the stable release |
+| [Audio transformers](https://openvoiceos.github.io/beta-technical-manual/audio-transformers/) | The OVOS technical manual page on audio transformers |
 
 ## Related projects
 
-- [OpenVoiceOS/ovos-skill-ggwave](https://github.com/OpenVoiceOS/ovos-skill-ggwave) — voice control for this plugin
-- [OpenVoiceOS/ovos-PHAL-plugin-network-manager](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-network-manager) — handles WiFi setup messages sent by this plugin
-- [OpenVoiceOS/ovos-dinkum-listener](https://github.com/OpenVoiceOS/ovos-dinkum-listener) — listener service that can load this plugin
+- [ovos-skill-ggwave](https://github.com/OpenVoiceOS/ovos-skill-ggwave) turns this plugin on by voice.
+- [ovos-PHAL-plugin-network-manager](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-network-manager) connects to the Wi-Fi network that the plugin receives.
+- [ovos-dinkum-listener](https://github.com/OpenVoiceOS/ovos-dinkum-listener) is the listener that loads this plugin.
+- [OVOS skills store](https://openvoiceos.github.io/OVOS-skills-store) and [OVOS Hatchery skills](https://ovoshatchery.github.io/OVOS-Hatchery-skills) send install commands as sound.
+
+## Credits
+
+[ggwave](https://github.com/ggerganov/ggwave) by Georgi Gerganov encodes and decodes the sound.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).

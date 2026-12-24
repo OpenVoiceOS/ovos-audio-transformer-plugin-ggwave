@@ -1,21 +1,42 @@
-# Pre-release quirks
+# Prerelease behavior
 
-Behavior changes since the last stable release, newest first. This file is
-reset at each stable release; entries that remove or deprecate behavior
-become the deprecation ledger for the next semver cycle.
+<!-- agent-hint
+covers: behavior of the 1.x prereleases that differs from the stable release 0.0.5
+source: ovos_audio_transformer_plugin_ggwave/__init__.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/listening.md
+-->
+
+This page lists the behavior that differs from the stable release 0.0.5.
+Each heading names the first release with the behavior.
+At each stable release, the list starts again empty.
 
 ## 1.0.0a1
 
-- **Behavior change, not backward-compatible by default**: once the ggwave
-  listener is enabled over the bus with `ovos.ggwave.enable`, it now
-  auto-disables itself after `listen_timeout` seconds (default `300`, five
-  minutes). Before this release, an enable stayed in effect indefinitely.
-  The listener is a data-over-sound channel that can trigger opcodes such
-  as `BUS:`, `PIP:`, and `GHS:` (install a skill from a GitHub URL), so an
-  enable left running (forgotten, or triggered once for a legitimate
-  reason) was exploitable to anyone in earshot for as long as it stayed on.
-  A deployment that relies on the listener staying enabled indefinitely once
-  turned on needs to opt out explicitly: set `listen_timeout` to `0` or a
-  negative number in config. `start_enabled: true` (always-on from boot) is
-  unaffected either way, since it is treated as an explicit operator
-  decision and never arms the timer.
+The plugin decodes the audio that the listener passes to it.
+It opens no microphone stream and does not need PyAudio.
+The stable release 0.0.5 opens its own microphone stream with PyAudio.
+
+The stream of 0.0.5 records at 48 kHz and does not stop while the listener sleeps or records a voice command.
+With 1.x, the plugin receives no audio in those two states.
+The audio has the sample rate of the listener, by default 16 kHz.
+A 16 kHz recording cannot carry the ultrasound protocols.
+See [Audio input](listening.md#audio-input).
+
+The package has no `ovos-ggwave-listener` command.
+The stable release 0.0.5 has this command, which runs the plugin without `ovos-dinkum-listener`.
+With 1.x, a listener must load the plugin.
+See [Listener versions](listening.md#listener-versions).
+
+## 1.1.0a1
+
+An `ovos.ggwave.enable` message starts a timer of `listen_timeout` seconds, with a default of `300`.
+When the timer ends, the listener turns off.
+The stable release 0.0.5 keeps the listener on until an `ovos.ggwave.disable` message.
+
+To keep the listener on with no time limit, set `listen_timeout` to `0`.
+See [Listening](listening.md#timeout).
+
+---
+[← Prev](listening.md) · [Home](index.md)
