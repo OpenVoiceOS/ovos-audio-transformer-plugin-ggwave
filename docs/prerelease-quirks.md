@@ -18,6 +18,11 @@ The plugin decodes the audio that the listener passes to it.
 It opens no microphone stream and does not need PyAudio.
 The stable release 0.0.5 opens its own microphone stream with PyAudio.
 
+The package has no `ovos-ggwave-listener` command.
+The stable release 0.0.5 has this command, which runs the plugin without `ovos-dinkum-listener`.
+With 1.x, a listener must load the plugin.
+See [Listener versions](listening.md#listener-versions).
+
 ## 1.1.0a1
 
 An `ovos.ggwave.enable` message starts a timer of `listen_timeout` seconds, with a default of `300`.

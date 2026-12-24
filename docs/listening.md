@@ -23,6 +23,8 @@ Turn it off with `ovos.ggwave.disable`.
 The skill [ovos-skill-ggwave](https://github.com/OpenVoiceOS/ovos-skill-ggwave) sends the enable message when you say "turn on ggwave".
 Its disable sentence does not send the disable message.
 The skill waits for `ggwave.enabled`, but the plugin sends `ovos.ggwave.enabled`.
+To turn the listener off, send `ovos.ggwave.disable`.
+The [timeout](#timeout) also turns it off after an enable message, unless `listen_timeout` is `0` or less.
 
 ## Timeout
 
@@ -82,11 +84,12 @@ The ultrasound protocols do not pass a 16 kHz recording.
 
 ## Listener versions
 
-`ovos-dinkum-listener` 0.10.1a1 and later load the plugin from the top-level `audio_transformers` section.
+`ovos-dinkum-listener` 0.8.2a2 and later load the plugin from the top-level `audio_transformers` section.
 
-The stable release 0.5.0 loads a plugin only when `listener.audio_transformers` names it.
+Releases 0.5.0 to 0.8.2a1 load a plugin only when `listener.audio_transformers` names it.
+The stable release 0.5.0 is one of them.
 The plugin reads its keys from the top-level section.
-With that release, name the plugin in both sections:
+With these releases, name the plugin in both sections:
 
 ```json
 {

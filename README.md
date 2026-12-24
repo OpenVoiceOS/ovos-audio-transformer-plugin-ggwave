@@ -59,8 +59,8 @@ Then restart the listener.
 | `listen_timeout` | `300` | Seconds until the listener turns off after `ovos.ggwave.enable`. With `0` or less, there is no timer. |
 | `sample_rate` | `listener.sample_rate`, else `16000` | Sample rate in Hz of the audio that the plugin receives. |
 
-`ovos-dinkum-listener` 0.10.1a1 and later read this section.
-The stable release 0.5.0 of the listener also needs the plugin name in `listener.audio_transformers`.
+`ovos-dinkum-listener` 0.8.2a2 and later read this section.
+Releases 0.5.0 to 0.8.2a1, the stable release 0.5.0 included, also need the plugin name in `listener.audio_transformers`.
 See [listener versions](docs/listening.md#listener-versions).
 
 ## Example
