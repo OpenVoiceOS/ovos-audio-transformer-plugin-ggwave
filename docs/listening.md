@@ -107,4 +107,4 @@ With these releases, name the plugin in both sections:
 ```
 
 ---
-[← Prev](payloads.md) · [Home](index.md) · [Next →](prerelease-quirks.md)
+[← Prev](payloads.md) · [Home](index.md)

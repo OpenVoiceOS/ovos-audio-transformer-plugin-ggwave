@@ -85,7 +85,6 @@ The test `test/end2end/test_ggwave_audio.py` asserts this result for that payloa
 | :--- | :--- |
 | [Payloads](docs/payloads.md) | Each command, its bus message and the settings it needs |
 | [Listening](docs/listening.md) | On and off, the timeout, sounds, bus messages and listener versions |
-| [Prerelease behavior](docs/prerelease-quirks.md) | Behavior that differs from the stable release |
 | [Audio transformers](https://openvoiceos.github.io/beta-technical-manual/audio-transformers/) | The OVOS technical manual page on audio transformers |
 
 ## Related projects

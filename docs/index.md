@@ -24,4 +24,3 @@ flowchart LR
 | :--- | :--- |
 | [Payloads](payloads.md) | Each command, its bus message and the settings it needs |
 | [Listening](listening.md) | On and off, the timeout, sounds, bus messages and listener versions |
-| [Prerelease behavior](prerelease-quirks.md) | Behavior that differs from the stable release |
