@@ -54,4 +54,3 @@ The installation compiles `ggwave` from source.
 - `opm-check.yml` checks the plugin entry point.
 - Do not edit `version.py`. `release_workflow.yml` and `publish_stable.yml` write it.
 - Change a table in `README.md` or `docs/` together with the code. `check_examples.py` compares them.
-- `docs/prerelease-quirks.md` lists behavior that differs from the stable release.

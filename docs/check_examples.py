@@ -141,9 +141,6 @@ def check_config():
                 for key, value in entries.get(name, {}).items():
                     check(f"{doc} JSON value of {key}", value, defaults.get(key))
 
-    quirks = re.search(r"with a default of `(\d+)`", page("docs/prerelease-quirks.md"))
-    check("timeout default on the prerelease page", int(quirks[1]), defaults["listen_timeout"])
-
 
 def check_sounds():
     pattern = r'get\("sounds", \{\}\)\.get\("(\w+)"(?:, "([^"]+)")?\)'
