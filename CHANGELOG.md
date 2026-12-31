@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.2a3](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-ggwave/tree/1.1.2a3) (2026-12-31)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-ggwave/compare/1.1.2a2...1.1.2a3)
+
+**Merged pull requests:**
+
+- docs: remove the prerelease quirks page [\#59](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-ggwave/pull/59) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.2a2](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-ggwave/tree/1.1.2a2) (2026-12-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-ggwave/compare/1.1.2a1...1.1.2a2)
